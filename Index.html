@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+ <title>
+ Himo's gaming campaign
+</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+
+  .corner-image {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 100px;
+    z-index: 1000;
+  }
+
+  .corner-text {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    font-size: 26px;
+    font-family: 'Permanent Marker', cursive;
+    color: #00ffcc;
+    background-color: #111;
+    padding: 12px 18px;
+    border: 2px solid #00ffcc;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00ffcc;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+  }
+
+  .corner-text:hover {
+    transform: scale(1.05);
+  }
+
+  .question {
+    margin-bottom: 20px;
+  }
+  label {
+    cursor: pointer;
+  }
+  .glow-pass {
+    color: #00ffcc;
+    text-shadow: 0 0 8px #00ffcc;
+  }
+  .modal {
+    display:none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;top: 0;width: 100%;height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    justify-content: center; align-items: center;
+  }
+  .modal-content {
+    background: #111;
+    color: #00ffcc;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+  }
+  .close-button {
+    cursor:pointer;
+    font-size: 28px;
+    float: right;
+  }
+  #congratsBtn {
+    margin-top: 15px;
+    padding: 10px 18px;
+    font-size: 18px;
+    background-color: #00ffcc;
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  #congratsBtn:hover {
+    background-color: #00bfa5;
+  }
+</style>
+</head>
+<body>
+<img src="himocampaign.PNG.PNG" class="corner-image" alt="Himo Campaign">
+
+<div class="corner-text">Himo's Gaming Campaign</div>
+
+<div class="quiz-container">
+  <h2>Himo's Gaming Quiz</h2>
+  <form id="quizForm">
+    <div class="quiz-name">
+      <label for="playerName">Enter your name:</label>
+      <input type="text" id="playerName" placeholder="Your name here">
+      <button type="button" onclick="saveName()">Save Name</button>
+    </div>
+
+    <div id="questionsContainer">
+      <!-- Questions will be inserted here dynamically -->
+    </div>
+
+    <br>
+    <button type="button" id="submitBtn" onclick="checkScore()">Submit Quiz</button>
+    <p id="finalResult"></p>
+  </form>
+</div>
+
+<!-- Score Popup Modal -->
+<div id="scoreModal" class="modal">
+  <div class="modal-content">
+    <span class="close-button" onclick="closeModal()">x</span>
+    <h2 id="modalScore"></h2>
+    <p id="modalMessage"></p>
+    <div id="congratsButtonContainer"></div>
+  </div>
+</div>
+
+<script>
+  const allQuestions = [
+    {
+      question: "What kind of game is 'Murder Mystery 2' in Roblox?",
+      options: ["Social deduction", "Tycoon", "Racing", "Adventure"],
+      correct: "Social deduction"
+    },
+    {
+      question: "In Fortnite, what does the Shield Potion do?",
+      options: ["Heals health", "Gives armor", "Boosts speed", "Gives XP"],
+      correct: "Gives armor"
+    },
+    {
+      question: "Which of these is a Minecraft dimension?",
+      options: ["Overworld", "Dreamworld", "Pixelzone", "Sky Void"],
+      correct: "Overworld"
+    },
+    {
+      question: "What is the name of Marios dinosaur friend?",
+      options: ["Yoshi", "Toad", "Koopa", "Bowser Jr."],
+      correct: "Yoshi"
+    },
+    {
+      question: "What is a crate in Rocket League?",
+      options: ["Random item box", "Ball", "Car upgrade", "Goalkeeper"],
+      correct: "Random item box"
+    },
+    {
+      question: "What is a creepers main attack?",
+      options: ["Explosion", "Bite", "Fireball", "Poison"],
+      correct: "Explosion"
+    },
+    {
+      question: "What is the name of the cube-shaped character in Minecraft?",
+      options: ["Steve", "Alex", "Blocky", "CubeMan"],
+      correct: "Steve"
+    },
+    {
+      question: "Which Fortnite chapter introduced Zero Build mode?",
+      options: ["Chapter 3", "Chapter 2", "Chapter 1", "Chapter 4"],
+      correct: "Chapter 3"
+    },
+    {
+      question: "In Roblox, what does 'R15' refer to?",
+      options: ["Avatar animation system", "Robux currency", "Server speed", "Game rating"],
+      correct: "Avatar animation system"
+    },
+    {
+      question: "Whats the name of Marios enemy who throws hammers?",
+      options: ["Hammer Bro", "Koopa", "Goomba", "Thwomp"],
+      correct: "Hammer Bro"
+    },
+    {
+      question: "What happens if your rocket car flips in Rocket League?",
+      options: ["You can boost and recover", "Game over", "You explode", "You're stunned"],
+      correct: "You can boost and recover"
+    },
+    {
+      question: "What is the End in Minecraft?",
+      options: ["A dimension", "A tool", "A mob", "A building block"],
+      correct: "A dimension"
+    },
+    {
+      question: "Which of these games uses parachuting at the start?",
+      options: ["Fortnite", "PUBG", "Both", "Neither"],
+      correct: "Both"
+    },
+    {
+      question: "Which role can you play in Roblox Brookhaven?",
+      options: ["Police", "Criminal", "Doctor", "All of the above"],
+      correct: "All of the above"
+    },
+    {
+      question: "What is a launch pad in Fortnite?",
+      options: ["Jump item", "Trap", "Gun", "Armor boost"],
+      correct: "Jump item"
+    },
+    {
+      question: "What happens when a player wins a Rocket League match?",
+      options: ["They earn XP", "They level up", "They get rewards", "All of the above"],
+      correct: "All of the above"
+    },
+    {
+      question: "In Roblox, what is a Game Pass?",
+      options: ["Special access item", "Roblox currency", "Game cheat", "Admin badge"],
+      correct: "Special access item"
+    },
+    {
+      question: "What does a golden scar refer to in Fortnite?",
+      options: ["Legendary weapon", "Armor", "Healing item", "Vehicle"],
+      correct: "Legendary weapon"
+    },
+    {
+      question: "What power-up gives Mario the ability to shoot fire?",
+      options: ["Fire Flower", "Mushroom", "Star", "Leaf"],
+      correct: "Fire Flower"
+    },
+    {
+      question: "In Minecraft, what do villagers trade with?",
+      options: ["Emeralds", "Diamonds", "Gold", "Iron"],
+      correct: "Emeralds"
+    },
+    {
+      question: "What is the default game engine used in Roblox?",
+      options: ["Roblox Studio", "Unity", "Unreal Engine", "Godot"],
+      correct: "Roblox Studio"
+    },
+    {
+      question: "What are Rocket League's arenas called?",
+      options: ["Stadiums", "Arenas", "Fields", "Domes"],
+      correct: "Arenas"
+    },
+    {
+      question: "What does the star do in Mario games?",
+      options: ["Makes Mario invincible", "Kills him", "Heals him", "Turns him into Luigi"],
+      correct: "Makes Mario invincible"
+    },
+    {
+      question: "Which skin is rare in Fortnite?",
+      options: ["Renegade Raider", "Jonesy", "Fishstick", "Raven"],
+      correct: "Renegade Raider"
+    },
+    {
+      question: "Which mob flies in the End dimension?",
+      options: ["Ender Dragon", "Blaze", "Ghast", "Bat"],
+      correct: "Ender Dragon"
+    },
+    {
+      question: "Which Roblox item lets you fly?",
+      options: ["Admin Wings", "Jetpack", "Gravity Coil", "Glider"],
+      correct: "Jetpack"
+    },
+    {
+      question: "What happens when Mario grabs a mushroom?",
+      options: ["He grows bigger", "He loses a life", "He jumps higher", "He changes color"],
+      correct: "He grows bigger"
+    },
+    {
+      question: "What game features Battle Passes and Seasons?",
+      options: ["Fortnite", "Minecraft", "Roblox", "Super Mario"],
+      correct: "Fortnite"
+    },
+    {
+      question: "What is Steves female counterpart in Minecraft?",
+      options: ["Alex", "Lucy", "Luna", "Marie"],
+      correct: "Alex"
+    },
+    {
+      question: "What does Toad wear on his head?",
+      options: ["A mushroom cap", "A helmet", "A crown", "A red hat"],
+      correct: "A mushroom cap"
+    },
+    {
+      question: "What is the point of Fortnite Creative Mode?",
+      options: ["Build your own maps", "Fight zombies", "Race cars", "Break the storm"],
+      correct: "Build your own maps"
+    },
+    {
+      question: "What is the rarest ore in Minecraft?",
+      options: ["Emerald", "Diamond", "Netherite", "Redstone"],
+      correct: "Emerald"
+    },
+    {
+      question: "What are emotes used for in Fortnite?",
+      options: ["Dancing", "Healing", "Teleporting", "Building"],
+      correct: "Dancing"
+    },
+    {
+      question: "Who throws fireballs in Mario games?",
+      options: ["Bowser", "Toad", "Luigi", "Yoshi"],
+      correct: "Bowser"
+    },
+    {
+      question: "What does a shield do in Minecraft?",
+      options: ["Blocks attacks", "Heals you", "Boosts speed", "Gives extra hearts"],
+      correct: "Blocks attacks"
+    },
+    {
+      question: "In PUBG, what color is the health bar?",
+      options: ["Green", "Red", "Yellow", "Blue"],
+      correct: "Red"
+    },
+    {
+      question: "What can players build in Roblox Studio?",
+      options: ["Games", "Weapons", "Characters", "All of the above"],
+      correct: "All of the above"
+    },
+    {
+      question: "How many players are in a standard Fortnite solo match?",
+      options: ["100", "50", "99", "75"],
+      correct: "100"
+    },
+    {
+      question: "What happens when your car scores in Rocket League?",
+      options: ["You respawn", "You get a goal", "You win instantly", "You explode"],
+      correct: "You get a goal"
+    },
+    {
+      question: "Which Roblox game involves pets and trading?",
+      options: ["Adopt Me!", "Bloxburg", "Brookhaven", "Pet City"],
+      correct: "Adopt Me!"
+    },
+    {
+      question: "What is the green enemy in Super Mario called?",
+      options: ["Koopa Troopa", "Bowser Jr.", "Yoshi", "Toad"],
+      correct: "Koopa Troopa"
+    },
+    {
+      question: "What is a chug jug in Fortnite?",
+      options: ["Healing item", "Gun", "Trap", "Powerup"],
+      correct: "Healing item"
+    },
+    {
+      question: "Which mode in Minecraft has infinite blocks?",
+      options: ["Creative", "Survival", "Adventure", "Hardcore"],
+      correct: "Creative"
+    },
+    {
+      question: "In Rocket League, how do you boost?",
+      options: ["Press boost button", "Double jump", "Tilt car", "Use nitro bottle"],
+      correct: "Press boost button"
+    },
+    {
+      question: "Whats Mario trying to save in most games?",
+      options: ["Princess Peach", "Luigi", "Coins", "Yoshi"],
+      correct: "Princess Peach"
+    },
+    {
+      question: "In Roblox, what is a 'dev product'?",
+      options: ["In-game purchase", "Developer tool", "Gamepass", "Script"],
+      correct: "In-game purchase"
+    },
+    {
+      question: "Which item explodes in Fortnite?",
+      options: ["Grenade", "Shield", "Mushroom", "Slurp Juice"],
+      correct: "Grenade"
+    },
+    {
+      question: "Which of these games lets you craft items?",
+      options: ["Minecraft", "PUBG", "Rocket League", "Super Mario"],
+      correct: "Minecraft"
+    },
+    {
+      question: "Which Fortnite gun is automatic?",
+      options: ["Assault Rifle", "Sniper", "Pistol", "Crossbow"],
+      correct: "Assault Rifle"
+    },
+    {
+      question: "What are the coins used for in Super Mario?",
+      options: ["Extra lives", "Speed", "Defense", "Nothing"],
+      correct: "Extra lives"
+    }
+  ];
+
+  let selectedQuestions = [];
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  }
+
+  function renderQuestions() {
+    shuffleArray(allQuestions);
+    selectedQuestions = allQuestions.slice(0, 10);
+
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+
+    selectedQuestions.forEach((q, index) => {
+      const qNum = index + 1;
+      let questionHTML = `<div class="question">
+        <p>${qNum}. ${q.question}</p>`;
+
+      q.options.forEach((opt) => {
+        questionHTML += `
+          <label><input type="radio" name="q${qNum}" value="${opt}"> ${opt}</label><br>`;
+      });
+
+      questionHTML += "</div>";
+      container.insertAdjacentHTML('beforeend', questionHTML);
+    });
+  }
+
+  function checkScore() {
+    const lastAttempt = localStorage.getItem("lastAttemptTime");
+    if (lastAttempt) {
+      const lastTime = new Date(parseInt(lastAttempt));
+      const now = new Date();
+      const hoursPassed = (now - lastTime) / (1000 * 60 * 60);
+
+      if (hoursPassed < 24) {
+        showModal(`⏳ Try again in ${Math.ceil(24 - hoursPassed)} hour(s).`, "You're still on cooldown!", false);
+        return;
+      }
+    }
+
+    let score = 0;
+    for(let i=0; i<selectedQuestions.length; i++) {
+      const qNum = i + 1;
+      const selected = document.querySelector(`input[name="q${qNum}"]:checked`);
+      if(selected && selected.value === selectedQuestions[i].correct) {
+        score++;
+      }
+    }
+
+    const percent = score * 10;
+    const name = localStorage.getItem("playerName") || "Player";
+
+    localStorage.setItem("lastAttemptTime", Date.now());
+
+    let message = "";
+    let qualified = false;
+    if (percent >= 90) {
+      message = `<span class="glow-pass">🎉 Congratulations, ${name}! You qualified!</span>`;
+      qualified = true;
+    } else {
+      message = `❌ Sorry, ${name}. You are disqualified.<br>Please try again tomorrow.`;
+    }
+
+    showModal(`${name}, your score is ${percent}/100`, message, qualified);
+  }
+
+  function showModal(scoreText, messageText, showCongratsButton = false) {
+    document.getElementById("modalScore").innerHTML = scoreText;
+    document.getElementById("modalMessage").innerHTML = messageText;
+
+    const btnContainer = document.getElementById("congratsButtonContainer");
+    btnContainer.innerHTML = "";
+
+    if (showCongratsButton) {
+      const btn = document.createElement("button");
+      btn.id = "congratsBtn";
+      btn.textContent = "Press Me";
+      btn.onclick = () => {
+        window.location.href = "https://himocongrats.netlify.app/";
+      };
+      btnContainer.appendChild(btn);
+    }
+
+    document.getElementById("scoreModal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("scoreModal").style.display = "none";
+  }
+
+  function saveName() {
+    const name = document.getElementById("playerName").value.trim();
+    if (!name) {
+      alert("Please enter your name!");
+      return;
+    }
+    localStorage.setItem("playerName", name);
+    alert(`Welcome, ${name}! Your name has been saved.`);
+  }
+
+  function getName() {
+    const savedName = localStorage.getItem("playerName");
+    if (savedName) {
+      document.getElementById("playerName").value = savedName;
+    }
+  }
+
+  window.onload = function () {
+    getName();
+
+    const lastAttempt = localStorage.getItem("lastAttemptTime");
+    if (lastAttempt) {
+      const hoursPassed = (Date.now() - parseInt(lastAttempt)) / (1000 * 60 * 60);
+      if (hoursPassed < 24) {
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+        btn.innerText = "Try again tomorrow";
+      }
+    }
+
+    renderQuestions();
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url('https://i.etsystatic.com/47020198/r/il/ac20ca/5759440786/il_794xN.5759440786_dmdj.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: 'Permanent Marker', cursive;
+  color: #ff0055;
+}
+
+.corner-image {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: 100px;
+  z-index: 1000;
+}
+
+.corner-text {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  font-size: 28px;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 14px 20px;
+  border: 2px solid #ff0055;
+  border-radius: 14px;
+  box-shadow: 0 0 12px #ff0055;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  font-weight: bold;
+  cursor: default;
+}
+
+.corner-text:hover {
+  transform: scale(1.08);
+}
+.quiz-container {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 20px;
+  margin: 100px auto;
+  max-width: 700px;
+  border: 2px solid #ff0055;
+  border-radius: 12px;
+  box-shadow: 0 0 10px #ff0055;
+  font-family: 'Permanent Marker', cursive;
+}
+
+.quiz-container .question {
+  margin-bottom: 20px;
+}
+
+.quiz-container button {
+  background-color: #ff0055;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.quiz-container button:hover {
+  background-color: #cc0044;
+}
+
+#finalResult {
+  font-size: 22px;
+  margin-top: 20px;
+}
+.quiz-name {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 20px;
+  max-width: 700px;
+  margin: 30px auto;
+  border: 2px solid #00ff88;
+  border-radius: 10px;
+  text-align: center;
+  font-family: 'Permanent Marker', cursive;
+}
+
+.quiz-name input {
+  padding: 8px 12px;
+  font-size: 16px;
+  margin-left: 10px;
+  border-radius: 6px;
+  border: none;
+  width: 200px;
+}
+/* Modal Styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background-color: rgba(0, 0, 0, 0.75);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.modal-content {
+  background-color: #1a1a1a;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 0 20px #ff0055;
+  max-width: 500px;
+  width: 90%;
+  animation: popIn 0.4s ease;
+  font-family: 'Permanent Marker', cursive;
+}
+
+.close-button {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0.75);
+  }
+}
+/* Glowing Congrats Text */
+#modalMessage.glow-pass {
+  color: #00ffcc;
+  font-size: 24px;
+  text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc, 0 0 15px #00ffcc;
+  animation: bounceGlow 1.5s ease-in-out;
+}
+
+@keyframes bounceGlow {
+  0%   { transform: scale(0.8); opacity: 0; }
+  50%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.redirect-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 24px;
+  background-color: #00ffcc;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.redirect-button:hover {
+  background-color: #00cc99;
+}
